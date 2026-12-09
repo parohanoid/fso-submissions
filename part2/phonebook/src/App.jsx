@@ -1,9 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import personService from './services/personService'
 
-const Person = ({ person }) => {
+const Notification = ({ notification }) => {
+  const notificationStyle = {
+    color: 'green',
+    background: 'lightgrey',
+    fontSize: '20px',
+    borderStyle: 'solid',
+    borderRadius: '5px',
+    padding: '10px',
+    marginBottom: '10px'
+  }
+  if (notification === null) {
+    return null
+  }
+  const [isGood, message] = notification
   return (
-    <div>
-      {person.name} {person.number}
+    <div style={isGood ? notificationStyle : { ...notificationStyle, color: 'red' }}>
+      {message}
     </div>
   )
 }
@@ -33,20 +47,44 @@ const Filter = ({ searchKey, setSearchKey }) => {
   )
 }
 
-const AllPersons = ({ persons }) => {
-  return persons.map((person) => <Person person={person} key={person.name} />)
+const AllPersons = ({ persons, setPersons }) => {
+  const handleDelete = (person) => {
+    const deleteId = person.id
+    if (window.confirm(`delete ${person.name}?`)) {
+      personService.deletePerson(deleteId)
+      setPersons(persons.filter((person) => person.id !== deleteId))
+    }
+  }
+  return persons.map((person) => <Person person={person} key={person.name} handleDelete={handleDelete} />)
+}
+
+const Person = ({ person, handleDelete }) => {
+  return (
+    <div>
+      {person.name} {person.number} <button onClick={() => handleDelete(person)}>delete</button>
+    </div>
+  )
 }
 
 const App = () => {
-  const [persons, setPersons] = useState([
-    { name: 'Arto Hellas', number: '040-123456', id: 1 },
-    { name: 'Ada Lovelace', number: '39-44-5323523', id: 2 },
-    { name: 'Dan Abramov', number: '12-43-234345', id: 3 },
-    { name: 'Mary Poppendieck', number: '39-23-6423122', id: 4 }
-  ])
+  const [persons, setPersons] = useState(null)
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [searchKey, setSearchKey] = useState('')
+  const [notification, setNotification] = useState(null)
+
+  const hook = () => {
+    const eventHandler = (initialPersons) => {
+      setPersons(initialPersons)
+    }
+    personService.getAll().then(eventHandler)
+  }
+
+  useEffect(hook, [])
+
+  if (!persons) {
+    return null
+  }
 
   const handleNewName = (event) => {
     setNewName(event.target.value)
@@ -60,12 +98,23 @@ const App = () => {
 
     const newPerson = { name: newName, number: newNumber }
 
-    if (persons.find((person) => person.name === newPerson.name)) {
-      alert(`${newPerson.name} is already added to phonebook`)
-    } else {
-      setPersons(persons.concat(newPerson))
-    }
+    const existingPerson = persons.find((person) => person.name === newPerson.name)
 
+    if (existingPerson
+      &&
+      (window.confirm(`${newPerson.name} is already added to phonebook, replace the old number with a new one?`))) {
+      personService.updatePerson(existingPerson.id, newPerson).then(
+        returnedPerson => {
+          setPersons(persons.map(p => p.name === returnedPerson.name ? returnedPerson : p))
+          setNotification([true, `Updated ${newPerson.name}`])
+        }
+      ).catch(() => setNotification([false, `Imformation of ${newPerson.name} has already been removed from the server`]))
+      setTimeout(() => setNotification(null), 4000)
+    } else {
+      personService.addPerson(newPerson).then((returnedPerson) => setPersons(persons.concat(returnedPerson)))
+      setNotification([true, `Added ${newPerson.name}`])
+      setTimeout(() => setNotification(null), 4000)
+    }
     setNewName('')
     setNewNumber('')
   }
@@ -78,13 +127,15 @@ const App = () => {
     <div>
       <h2>Phonebook</h2>
 
+      <Notification notification={notification} />
+
       <Filter searchKey={searchKey} setSearchKey={setSearchKey} />
 
       <Form addPerson={addPerson} name={[newName, handleNewName]} number={[newNumber, handleNewNumber]} />
 
       <h2>Numbers</h2>
 
-      <AllPersons persons={search(searchKey)} />
+      <AllPersons persons={search(searchKey)} setPersons={setPersons} />
 
     </div>
   )

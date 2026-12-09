@@ -1,0 +1,200 @@
+{
+  "persons": [
+    {
+      "name": "Barbara Liskov",
+      "number": "044-5523109",
+      "id": "10"
+    },
+    {
+      "name": "Brendan Eich",
+      "number": "041-3398120",
+      "id": "13"
+    },
+    {
+      "name": "Tim Berners-Lee",
+      "number": "44-20-7946012",
+      "id": "14"
+    },
+    {
+      "name": "Alan Turing",
+      "number": "44-161-496032",
+      "id": "15"
+    },
+    {
+      "name": "Donald Knuth",
+      "number": "12-65-330981",
+      "id": "17"
+    },
+    {
+      "name": "John Carmack",
+      "number": "050-4412987",
+      "id": "18"
+    },
+    {
+      "name": "Yukihiro Matsumoto",
+      "number": "81-3-5512908",
+      "id": "20"
+    },
+    {
+      "name": "Radia Perlman",
+      "number": "045-2231908",
+      "id": "21"
+    },
+    {
+      "name": "James Gosling",
+      "number": "12-77-990123",
+      "id": "22"
+    },
+    {
+      "name": "Leslie Lamport",
+      "number": "040-7123984",
+      "id": "23"
+    },
+    {
+      "name": "Niklaus Wirth",
+      "number": "41-44-6321111",
+      "id": "25"
+    },
+    {
+      "name": "Claude Shannon",
+      "number": "040-3321984",
+      "id": "27"
+    },
+    {
+      "name": "Annie Easley",
+      "number": "12-54-882104",
+      "id": "28"
+    },
+    {
+      "name": "Edsger Dijkstra",
+      "number": "31-10-442981",
+      "id": "29"
+    },
+    {
+      "name": "Adele Goldberg",
+      "number": "045-7731209",
+      "id": "30"
+    },
+    {
+      "name": "Vint Cerf",
+      "number": "39-06-8812340",
+      "id": "31"
+    },
+    {
+      "name": "Bob Kahn",
+      "number": "050-9123487",
+      "id": "32"
+    },
+    {
+      "name": "Shafi Goldwasser",
+      "number": "041-6643210",
+      "id": "33"
+    },
+    {
+      "name": "Whitfield Diffie",
+      "number": "12-31-908432",
+      "id": "34"
+    },
+    {
+      "name": "Martin Hellman",
+      "number": "040-5591234",
+      "id": "35"
+    },
+    {
+      "name": "Jean Sammet",
+      "number": "39-55-2319087",
+      "id": "36"
+    },
+    {
+      "name": "Brian Kernighan",
+      "number": "044-8812390",
+      "id": "37"
+    },
+    {
+      "name": "Rob Pike",
+      "number": "61-2-9876543",
+      "id": "38"
+    },
+    {
+      "name": "Anders Hejlsberg",
+      "number": "45-33-129087",
+      "id": "39"
+    },
+    {
+      "name": "Rich Hickey",
+      "number": "050-3349812",
+      "id": "40"
+    },
+    {
+      "name": "Jose Valim",
+      "number": "55-11-9871234",
+      "id": "41"
+    },
+    {
+      "name": "Evan You",
+      "number": "040-7765432",
+      "id": "42"
+    },
+    {
+      "name": "Ryan Dahl",
+      "number": "12-98-765432",
+      "id": "43"
+    },
+    {
+      "name": "Mitchell Hashimoto",
+      "number": "045-1122334",
+      "id": "44"
+    },
+    {
+      "name": "Sandi Metz",
+      "number": "39-011-4455667",
+      "id": "45"
+    },
+    {
+      "name": "Martin Fowler",
+      "number": "44-1922-778899",
+      "id": "46"
+    },
+    {
+      "name": "Kent Beck",
+      "number": "050-6655443",
+      "id": "47"
+    },
+    {
+      "name": "Grady Booch",
+      "number": "12-11-223344",
+      "id": "48"
+    },
+    {
+      "name": "feifei Li",
+      "number": "041-9988776",
+      "id": "49"
+    },
+    {
+      "name": "Geoffrey Hinton",
+      "number": "44-20-8877665",
+      "id": "50"
+    },
+    {
+      "name": "rohan",
+      "number": "32647",
+      "id": "i7TC10xGIx0"
+    },
+    {
+      "name": "ajsncisdkamnko",
+      "number": "347589",
+      "id": "yDp3VmoYxgc"
+    },
+    {
+      "name": "rohan328",
+      "number": "348759834",
+      "id": "gU046hmyFq8"
+    },
+    {
+      "name": "894325u9034",
+      "number": "kdncvd",
+      "id": "0lXuYY4hmDI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
