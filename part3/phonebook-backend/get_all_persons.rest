@@ -27,3 +27,7 @@ Content-Type: application/json
     "name": "Panchal",
     "number": "34659854379"
 }
+
+###
+
+GET https://phonebook-backend-zn44.onrender.com/api/persons/2
