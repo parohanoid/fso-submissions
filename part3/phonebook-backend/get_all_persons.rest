@@ -2,7 +2,7 @@ GET http://localhost:3001/api/persons
 
 ###
 
-GET http://localhost:3001/api/persons/1
+GET http://localhost:3001/api/persons/6b262bb86a099a24f49c231f
 
 ###
 
@@ -16,7 +16,7 @@ GET http://localhost:3001/info
 
 ###
 
-DELETE http://localhost:3001/api/persons/2
+DELETE http://localhost:3001/api/persons/sdjbcsdj
 
 ###
 
@@ -24,8 +24,18 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-    "name": "Panchal",
-    "number": "34659854379"
+    "name": "sdkondcokmdsclkm",
+    "number": "hellyeahsdjbjsdcvm"
+}
+
+###
+
+PUT http://localhost:3001/api/persons/6b262bb86a099a24f49c232f
+Content-Type: application/json
+
+{
+    "name": "alias",
+    "number": "997"
 }
 
 ###
