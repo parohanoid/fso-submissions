@@ -59,7 +59,6 @@ app.post("/api/persons", (req, res, next) => {
     const number = req.body.number
 
     Person.find({ name: name }).then(results => {
-        // console.log(results)
         if (results.length > 0) {
             console.log('name already exists')
             return res.status(400).json({ error: "name already exists" })
@@ -102,6 +101,9 @@ const errorHandler = (error, req, res, next) => {
     if (error.name === 'CastError') {
         console.log(error)
         return res.status(400).json({ error: 'malformed id' })
+    } else if (error.name === 'ValidationError') {
+        console.log(error)
+        return res.status(400).json({ error: error.message })
     }
 
     next(error)
